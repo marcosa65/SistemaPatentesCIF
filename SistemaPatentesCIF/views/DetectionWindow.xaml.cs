@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Microsoft.Win32;
-using SistemaPatentesCIF.AlprLab;
+using SistemaPatentesCIF.services;
 using SistemaPatentesCIF.models;
 
 namespace SistemaPatentesCIF.views

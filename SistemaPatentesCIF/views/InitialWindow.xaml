@@ -177,20 +177,30 @@
 
         <StackPanel HorizontalAlignment="Center">
           <TextBlock
-            Text="Cámara"
+            Text="Engine ALPR"
             Foreground="{DynamicResource TextSecondaryBrush}"
             FontSize="12"
           />
-          <TextBlock Text="● Conectada" Foreground="#4CAF50" FontWeight="Bold" Margin="0,2,0,0" />
+          <TextBlock 
+              x:Name="ALPRStatus"
+              Text="Obteniendo Estado..." 
+              Foreground="YellowGreen"
+              FontWeight="Bold" 
+              Margin="0,2,0,0" />
         </StackPanel>
 
         <StackPanel Grid.Column="1" HorizontalAlignment="Center">
           <TextBlock
-            Text="API Vehicular"
+            Text="Servidor API"
             Foreground="{DynamicResource TextSecondaryBrush}"
             FontSize="12"
           />
-          <TextBlock Text="● Disponible" Foreground="#4CAF50" FontWeight="Bold" Margin="0,2,0,0" />
+          <TextBlock x:Name="ServerStatus"  
+                     Text="Obteniendo Estado..."
+                     Foreground="YellowGreen" 
+                     FontWeight="Bold" 
+                     Margin="0,2,0,0" 
+          />
         </StackPanel>
 
         <StackPanel Grid.Column="2" HorizontalAlignment="Center">
@@ -199,7 +209,13 @@
             Foreground="{DynamicResource TextSecondaryBrush}"
             FontSize="12"
           />
-          <TextBlock Text="● Conectada" Foreground="#4CAF50" FontWeight="Bold" Margin="0,2,0,0" />
+          <TextBlock
+              x:Name="DataBaseStatus"
+              Text="Obteniendo Estado..." 
+              Foreground="YellowGreen" 
+              FontWeight="Bold" 
+              Margin="0,2,0,0" 
+          />
         </StackPanel>
 
         <StackPanel Grid.Column="3" HorizontalAlignment="Center">

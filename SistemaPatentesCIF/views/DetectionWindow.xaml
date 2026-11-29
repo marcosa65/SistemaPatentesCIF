@@ -109,9 +109,6 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Column="0"
-                                Content="Guardar Resultados"
-                                Style="{StaticResource OutlineAmberButton}"/>
 
                         <Button Grid.Column="2"
                                 Content="Limpiar Vista"
@@ -251,9 +248,6 @@
                                 Style="{StaticResource PrimaryAccentButton}"
                                 Click="GetVehicleInfo_Click"/>
 
-                        <Button Grid.Column="2"
-                                Content="Exportar CSV"
-                                Style="{StaticResource OutlineAmberButton}"/>
                     </Grid>
                 </Border>
             </Grid>

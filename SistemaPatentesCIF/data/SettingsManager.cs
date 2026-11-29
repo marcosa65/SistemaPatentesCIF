@@ -1,20 +1,14 @@
-﻿using SistemaPatentesCIF.models;
-using System;
+﻿using System;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using SistemaPatentesCIF.models;
 
 namespace SistemaPatentesCIF
 {
     public static class SettingsManager
     {
-
         public static readonly string FolderPath = AppContext.BaseDirectory;
-        //public static readonly string FolderPath = Path.Combine(
-        //    Environment.GetFolderPath(
-        //        Environment.SpecialFolder.LocalApplicationData),
-        //    "SistemaPatentesCIF"
-        //);
 
         private static readonly string FilePath = Path.Combine(FolderPath, "settings.json");
 
@@ -37,12 +31,7 @@ namespace SistemaPatentesCIF
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    ex.Message, 
-                    "Error", 
-                    MessageBoxButton.OK, 
-                    MessageBoxImage.Warning
-                );
+                MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 // Si el archivo está corrupto, devuelve los valores por defecto
             }
 

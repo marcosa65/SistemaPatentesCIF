@@ -1,24 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using SistemaPatentesCIF.utils;
+using System.Diagnostics;
+using System.Net.Http;
+using System.Net.NetworkInformation;
+
+
 
 namespace SistemaPatentesCIF.services
 {
-    using System;
-    using System.Diagnostics;
-    using System.Net.Http;
-    using System.Net.Http.Headers;
-    using System.Text;
-    using System.Text.Json;
-    using System.Threading.Tasks;
+   
 
     public static class PlateLookupApi
     {
-        // Se recomienda reutilizar la instancia de HttpClient en aplicaciones reales 
+        // Se recomienda reutilizar la instancia de HttpClient en aplicaciones reales
         // para evitar el agotamiento de sockets.
         private static readonly HttpClient client = new HttpClient();
         private static string? jsonResult;
-
         public static async Task<string?> LookupPlate(string plate)
         {
             // 1. Reemplazá con tu clave generada en el panel de Clasificar (Llaves API)
@@ -32,7 +29,7 @@ namespace SistemaPatentesCIF.services
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Ocurrió un error: {ex.Message}");
+                AlfredLogger.Info("PlateLookupApi.cs", $"Ocurrió un error: {ex.Message}");
                 return null;
             }
         }
@@ -55,16 +52,36 @@ namespace SistemaPatentesCIF.services
                 if (response.IsSuccessStatusCode)
                 {
                     string jsonResponse = await response.Content.ReadAsStringAsync();
-                    Debug.WriteLine("Respuesta exitosa de Clasificar:");
+                    AlfredLogger.Info("PlateLookupApi.cs", "Respuesta exitosa de Clasificar:");
                     // Parsear los datos del JSON recibido
-                    Debug.WriteLine(jsonResponse);
+                    AlfredLogger.Info("PlateLookupApi.cs", $"Respuesta API: \n{jsonResponse}");
                     jsonResult = jsonResponse;
                 }
                 else
                 {
+                    AlfredLogger.Info("PlateLookupApi.cs", "Error al consultar la patente en Clasificar.");
                     jsonResult = null;
                 }
             }
         }
+
+
+        public static bool GetStatus()
+        {
+            try
+            {
+                Ping ping = new();
+
+                PingReply reply =
+                    ping.Send("api.clasific.ar", 1000);
+
+                return reply.Status == IPStatus.Success;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
     }
 }

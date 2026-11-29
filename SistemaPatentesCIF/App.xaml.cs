@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using Python.Runtime;
+using SistemaPatentesCIF.services;
 using SistemaPatentesCIF.data;
 using SistemaPatentesCIF.models;
 using SistemaPatentesCIF.themes;
@@ -34,11 +35,12 @@ namespace SistemaPatentesCIF
             try
             {
                 PythonEngine.Initialize();
-                Logger.Info("App.xaml.cs", "Python.NET inicializado correctamente en OnStartup.");
+                AlfredLogger.Info("App.xaml.cs", "Python.NET inicializado correctamente en OnStartup.");
+                AlprEngine.Initialize();
             }
             catch (System.Exception ex)
             {
-                Logger.Info(
+                AlfredLogger.Info(
                     "App.xaml.cs",
                     $"Error inicializando Python.NET en OnStartup: {ex.Message}"
                 );
@@ -54,7 +56,7 @@ namespace SistemaPatentesCIF
         {
             if (!DataBaseManager.ExistDataBase())
             {
-                Logger.Info(
+                AlfredLogger.Info(
                     "App.xaml.cs",
                     "No se encontró la base de datos. Se creará una nueva base de datos."
                 );
@@ -64,7 +66,7 @@ namespace SistemaPatentesCIF
             }
             else
             {
-                Logger.Info(
+                AlfredLogger.Info(
                     "App.xaml.cs",
                     "Se encontró la base de datos. Se cargará la base de datos existente."
                 );
@@ -164,12 +166,12 @@ namespace SistemaPatentesCIF
                 if (PythonEngine.IsInitialized)
                 {
                     PythonEngine.Shutdown();
-                    Logger.Info("App.xaml.cs", "Python.NET apagado en OnExit.");
+                    AlfredLogger.Info("App.xaml.cs", "Python.NET apagado en OnExit.");
                 }
             }
             catch (System.Exception ex)
             {
-                Logger.Info("App.xaml.cs", $"Error cerrando Python.NET en OnExit: {ex.Message}");
+                AlfredLogger.Info("App.xaml.cs", $"Error cerrando Python.NET en OnExit: {ex.Message}");
             }
 
             base.OnExit(e);

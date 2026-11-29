@@ -26,6 +26,21 @@ namespace SistemaPatentesCIF.data
             CreateIndexes(connection);
         }
 
+        public static bool GetStatus()
+        {
+            try
+            {
+                using var conn =
+                    new SQLiteConnection(ConnectionString);
+                conn.Open();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         private static void CreateTables( SQLiteConnection connection)
         {
             string sql = @"
