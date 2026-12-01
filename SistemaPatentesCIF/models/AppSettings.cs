@@ -13,5 +13,6 @@ namespace SistemaPatentesCIF.models
         public string ApiUrl { get; set; } = "https://api.clasific.ar";
         public string ExportPath { get; set; } = @"C:\CIF\Exportaciones";
         public bool SandboxMode { get; set; } = false;
+        public int ZoomLevel { get; set; } = 16;
     }
 }

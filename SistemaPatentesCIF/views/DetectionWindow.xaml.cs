@@ -58,6 +58,7 @@ namespace SistemaPatentesCIF.views
         public DetectionWindow()
         {
             InitializeComponent();
+            imgPreview.SizeChanged += imgPreview_SizeChanged;
             PlateDataGrid.ItemsSource = PlateDataCollection;
         }
 
@@ -173,6 +174,28 @@ namespace SistemaPatentesCIF.views
             }
         }
 
+        private void imgPreview_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            overlayCanvas.Height = imgPreview.ActualHeight;
+            overlayCanvas.Width = imgPreview.ActualWidth;
+            // Redibujar los rectángulos cuando el tamaño de la imagen cambie
+            overlayCanvas.Children.Clear();
+            if (DetectionResult?.Plates != null)
+            {
+                foreach (var plate in DetectionResult.Plates)
+                {
+                    string rectangleText =
+                        $"{plate.Text} - "
+                            + $"{(plate.Confidence * 100):0}%\nReg:"
+                            + $"{plate.Region}"
+                        ?? "No detectada";
+                    DrawRectangle(plate.x1, plate.y1, plate.x2, plate.y2, rectangleText);
+                }
+            }
+
+        }
+        
+
         private async void LoadImageButton_Click(object sender, RoutedEventArgs e)
         {
             Button? btn = (Button)sender;
@@ -287,11 +310,6 @@ namespace SistemaPatentesCIF.views
         {
             OcrProgress.Value = value;
             StatusBarInfo.Text = message;
-        }
-
-        public void ExitButton_Click(object sender, RoutedEventArgs e)
-        {
-            //this.Close();
         }
 
         private void CleanButton_Click(object sender, RoutedEventArgs e)

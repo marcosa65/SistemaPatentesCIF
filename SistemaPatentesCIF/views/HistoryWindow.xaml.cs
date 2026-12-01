@@ -82,7 +82,9 @@ namespace SistemaPatentesCIF.views
                     var detailWindow = new 
                         VehicleHistoryDetailWindow
                         (
-                            selectedRecord.VehicleInfo ?? new VehicleInfoRecord()
+                            #pragma warning disable CS8604 // Desreferencia de una referencia posiblemente nula
+                            selectedRecord.VehicleInfo
+                            #pragma warning restore CS8604
                         );
                         {
                             detailWindow.Owner = this; // Centra la ventana emergente sobre HistoryWindow

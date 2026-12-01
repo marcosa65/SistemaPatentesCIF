@@ -349,7 +349,12 @@ namespace SistemaPatentesCIF
         {
             if (provincia == "N/A" && ciudad == "N/A")
             {
-                MoveMapToCoordinates(-26.1849, -58.1731, zoom: 12, showPin: false);
+                MoveMapToCoordinates(
+                    -26.1849,
+                    -58.1731,
+                    zoom: SettingsManager.Current.ZoomLevel,
+                    showPin: false
+                );
                 return;
             }
 
@@ -360,12 +365,22 @@ namespace SistemaPatentesCIF
 
             if (coords.HasValue)
             {
-                MoveMapToCoordinates(coords.Value.Lat, coords.Value.Lon, 14, showPin: true);
+                MoveMapToCoordinates(
+                    coords.Value.Lat,
+                    coords.Value.Lon,
+                    SettingsManager.Current.ZoomLevel,
+                    showPin: true
+                );
             }
             else
             {
                 Debug.Print($"No se pudo geocodificar: {ciudadLimpia}, {provinciaLimpia}, {pais}");
-                MoveMapToCoordinates(-26.1849, -58.1731, zoom: 12, showPin: false);
+                MoveMapToCoordinates(
+                    -26.1849,
+                    -58.1731,
+                    zoom: SettingsManager.Current.ZoomLevel,
+                    showPin: false
+                );
             }
         }
 

@@ -252,9 +252,9 @@
 
                     <!-- Botón de Informe Pericial -->
                     <Button Grid.Row="3"
-                            Content="Generar Informe Pericial"
+                            Content="Generar Informe"
                             Style="{StaticResource PrimaryAccentButton}"
-                            Margin="0,14,0,0"/>
+                            Margin="15,14,15,0"/>
                 </Grid>
             </Border>
         </Grid>
